@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pixel Reaper</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <p class="brand">Pixel Reaper</p>
+      <h1>Convert images <span>(reap bytes)</span></h1>
+      <p>Drag images here, choose a format, and save the reaped files locally.</p>
+    </header>
+
+    <section class="controls" aria-label="Conversion options">
+      <label>
+        Format
+        <select id="format">
+          <option value="jpeg">JPEG</option>
+          <option value="png">PNG</option>
+          <option value="webp" selected>WebP</option>
+          <option value="avif">AVIF</option>
+        </select>
+      </label>
+      <label class="quality-control">
+        <span>Quality <output id="quality-output" for="quality">82%</output></span>
+        <input id="quality" type="range" min="1" max="100" value="82">
+      </label>
+      <button id="pick-folder" type="button">Choose output folder</button>
+    </section>
+
+    <section class="resize" aria-label="Resize options">
+      <label class="check">
+        <input id="resize-enabled" type="checkbox">
+        Resize image
+      </label>
+      <div class="resize-fields">
+        <label>
+          Width
+          <input id="resize-width" type="number" min="1" max="10000" placeholder="auto">
+        </label>
+        <label>
+          Height
+          <input id="resize-height" type="number" min="1" max="10000" placeholder="auto">
+        </label>
+      </div>
+      <p>If only width or height is set, aspect ratio is preserved. AVIF always preserves aspect ratio.</p>
+    </section>
+
+    <section id="drop-zone" class="drop-zone" tabindex="0">
+      <svg class="skull" viewBox="0 0 96 96" role="img" aria-label="Pixel skull reaping images">
+        <path d="M24 16h48v8h8v32h-8v16H60v8H36v-8H24V56h-8V24h8z"/>
+        <path class="cut" d="M32 32h16v16H32zM56 32h16v16H56zM44 56h8v8h-8zM32 64h8v8h-8zM56 64h8v8h-8z"/>
+        <path d="M4 68h20v8h8v8H12v-8H4zM72 68h20v8h-8v8H64v-8h8z"/>
+        <path class="cut" d="M8 72h8v4H8zM80 72h8v4h-8z"/>
+      </svg>
+      <strong>Drop images to reap</strong>
+      <span>JPEG, PNG, GIF, or WebP</span>
+    </section>
+
+    <p id="status" class="status">Loading reaper engine...</p>
+    <ul id="results" class="results" aria-live="polite"></ul>
+  </main>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

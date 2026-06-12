@@ -1,0 +1,10 @@
+{
+  "name": "wio-chrome-extension",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node --check src/popup.js && node --check src/popup-controller.js && node --check src/popup-helpers.js && node --test"
+  }
+}
